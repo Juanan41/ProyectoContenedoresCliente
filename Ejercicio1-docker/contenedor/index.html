@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Docker JSON Server</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+      padding: 30px;
+    }
+    h1 {
+      margin-bottom: 20px;
+    }
+    .box {
+      background: #111827;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 20px;
+    }
+    button {
+      border: 0;
+      background: #2563eb;
+      color: white;
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover {
+      opacity: 0.85;
+    }
+    pre {
+      background: #0b1020;
+      border: 1px solid #334155;
+      padding: 12px;
+      border-radius: 10px;
+      overflow: auto;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>📦 Datos desde JSON Server (Docker)</h1>
+
+  <button id="btn">Cargar datos</button>
+
+  <div class="box">
+    <h2>👤 Usuarios</h2>
+    <pre id="usuarios">Pulsa "Cargar datos"</pre>
+  </div>
+
+  <div class="box">
+    <h2>🛒 Productos</h2>
+    <pre id="productos">Pulsa "Cargar datos"</pre>
+  </div>
+
+  <div class="box">
+    <h2>📦 Pedidos</h2>
+    <pre id="pedidos">Pulsa "Cargar datos"</pre>
+  </div>
+
+  <script>
+    async function cargar(endpoint) {
+      const res = await fetch(endpoint);
+      if (!res.ok) throw new Error("Error cargando " + endpoint);
+      return res.json();
+    }
+
+    document.getElementById("btn").addEventListener("click", async () => {
+      try {
+        const [usuarios, productos, pedidos] = await Promise.all([
+          cargar("/usuarios"),
+          cargar("/productos"),
+          cargar("/pedidos")
+        ]);
+
+        document.getElementById("usuarios").textContent = JSON.stringify(usuarios, null, 2);
+        document.getElementById("productos").textContent = JSON.stringify(productos, null, 2);
+        document.getElementById("pedidos").textContent = JSON.stringify(pedidos, null, 2);
+      } catch (e) {
+        alert("❌ Error: " + e.message);
+      }
+    });
+  </script>
+</body>
+</html>

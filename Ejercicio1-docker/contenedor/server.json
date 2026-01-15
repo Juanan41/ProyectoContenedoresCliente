@@ -1,0 +1,13 @@
+{
+  "usuarios": [
+    { "id": 1, "nombre": "Juan", "email": "juan@email.com" },
+    { "id": 2, "nombre": "Lydia", "email": "lydia@email.com" }
+  ],
+  "productos": [
+    { "id": 1, "nombre": "Portátil", "precio": 800 }
+  ],
+  "pedidos": [
+    { "id": 1, "usuarioId": 1, "productoId": 1 }
+  ]
+}
+
