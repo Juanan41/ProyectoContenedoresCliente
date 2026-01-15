@@ -1,0 +1,30 @@
+services:
+  ejercicio1-jsonserver:
+    build: ./Ejercicio1-docker/contenedor
+    container_name: ejercicio1-jsonserver
+    ports:
+      - "3000:3000"
+
+  ejercicio2-chuck:
+    build: ./Ejercicio2-chuckNorris
+    container_name: ejercicio2-chuck
+    ports:
+      - "3001:80"
+
+  ejercicio3-openweather:
+    build: ./Ejercicio3-openweather
+    container_name: ejercicio3-openweather
+    ports:
+      - "3002:80"
+
+  ejercicio4-integrado:
+    build: ./Ejercicio4-integrado
+    container_name: ejercicio4-integrado
+    ports:
+      - "3003:80"
+
+  ejercicio5-front:
+    build: ./Ejercicio5-docker-frontend
+    container_name: ejercicio5-front
+    ports:
+      - "3004:80"

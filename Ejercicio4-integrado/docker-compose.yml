@@ -1,0 +1,9 @@
+
+services:
+  web:
+    image: nginx:alpine
+    container_name: ejercicio4_web
+    ports:
+      - "8084:80"
+    volumes:
+      - .:/usr/share/nginx/html

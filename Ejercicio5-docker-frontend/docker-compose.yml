@@ -1,0 +1,18 @@
+services:
+  ejercicio2:
+    build: ./Ejercicio2-chuckNorris
+    container_name: ejercicio2_web
+    ports:
+      - "8082:80"
+
+  ejercicio3:
+    build: ./Ejercicio3-openweather
+    container_name: ejercicio3_web
+    ports:
+      - "8083:80"
+
+  ejercicio4:
+    build: ./Ejercicio4-integrado
+    container_name: ejercicio4_web
+    ports:
+      - "8084:80"
